@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="~{base :: Layout(~{::section})}">
+<head>
+<meta charset="ISO-8859-1">
+<title>Product</title>
+</head>
+<body>
+<section>
+    <!-- Thin line before the container -->
+    <div class="seperate_line" style=" 
+        margin-left: 120px;
+        width: 100%;
+        height: 1px; /* Base height of 1px */
+        background-color: white;
+        transform: scaleY(0.5); /* Scale down to 0.5px */
+    "></div>
+
+    <!-- The existing container-fluid -->
+    <div class="container-fluid  p-5 mt-0" style="background-color: rgb(15, 15, 33);">
+        <div class="row">
+            <div class="col-md-8 offset-md-2">
+                <form action="/products" method="get">
+                    <div class="input-group">
+                        <input type="text" class="form-control" name="ch">
+                        <button class="btn btn-light text-dark ms-3 col-md-2">
+                            <i class="fa-solid fa-magnifying-glass"></i> Search
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Continue with the rest of your content -->
+    <div class="container-fluid mt-1">
+        <div class="row">
+            <div class="col-md-2 p-0">
+                <div class="card shadow-sm p-0 mb-5 bg-body-tertiary rounded">
+                    <div class="card-body">
+                        <div class="list-group">
+                            <p class="fs-5"><a href="/product">CATEGORIES</a></p>
+                            <a th:each="c:${categories}" th:href="@{'/product?category='+${c.name}}"
+                               class="list-group-item list-group-item-action"
+                               aria-current="true">[[${c.name}]]</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-10">
+                <div class="card shadow-sm p-3 mb-5 bg-body-tertiary rounded">
+                    <div class="card-body">
+                        <p class="fs-3 text-center">PRODUCTS</p>
+                        <div class="row">
+                            <th:block th:if="${products.size > 0}">
+                                <div class="col-md-3" th:each="p:${products}">
+                                    <div class="card">
+                                        <div class="card-body ">
+                                            <img alt="" th:src="@{'/images/product_img/'+${p.imagefile}}"
+                                                 width="100%" height="150px">
+                                            <p class="fs-5 text-center">[[${p.title}]]</p>
+                                            <div class="row text-center">
+                                                <p class="fs-6 fw-bold ">
+                                                    <span>&#8377; [[${p.discountprice}]]</span> <br> 
+                                                    <span class="text-decoration-line-through text-secondary">
+                                                        &#8377; [[${p.price}]]
+                                                    </span>
+                                                    <span class="fs-6 text-success">[[${p.discount}]]% off</span>
+                                                </p>
+                                                <a th:href="@{'/product/'+${p.id}}" class="btn btn-primary col-md-6 offset-md-3">
+                                                    View Details
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </th:block>
+                            <th:block th:unless="${products.size > 0}">
+                                <p class="fs-4 text-center mt-4 text-danger">Product not available</p>
+                            </th:block>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</section>
+</body>
+</html>

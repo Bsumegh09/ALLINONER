@@ -1,0 +1,18 @@
+@charset "ISO-8859-1";
+
+.card-sh {
+	box-shadow: 0 0 8px 0 rgba(0, 0, 0, 0.3);
+}
+
+.cat-div{
+	box-shadow: 0 0 10px rgba(0, 0, 0, .1);
+}
+.card-body a {
+    color: black; /* Change the color to black */
+    text-decoration: none; /* Remove the underline */
+}
+
+.card-body a:hover {
+    color: black; /* Ensure it stays black on hover */
+    text-decoration: none; /* Ensure the underline doesn't appear on hover */
+}

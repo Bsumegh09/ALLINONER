@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movies</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Typed.js -->
+    <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+        }
+
+        /* Header improvements */
+        .navbar {
+            background-color: #1a1a2e;
+        }
+
+        .navbar .nav-link {
+            color: #fff !important;
+            font-weight: 500;
+        }
+
+        .navbar-brand {
+            color: #fff !important;
+            font-size: 1.8rem;
+        }
+
+        /* Banner section */
+        .bannerT { background-color: #1a1a2e;
+            color: #fff;
+            text-shadow: 1px 1px rgba(0, 0, 0, 0.3);
+            height: 300px;
+            font-size: 50px;
+            font-weight: bold;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-top: 20px;
+            padding: 30px;
+        }
+
+        /* Flexbox for video rows */
+        .row {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 30px;
+        }
+
+        .col {
+            flex: 0 1 23%; /* Each video container takes 23% of the row's width */
+            padding: 15px;
+            background: rgba(178, 175, 186, 0.66);
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+            transition: transform 0.2s ease-in-out;
+        }
+
+        .col:hover {
+            transform: scale(1.05);
+        }
+
+        .col iframe {
+            width: 100%;
+            height: 180px;
+            border-radius: 10px;
+        }
+
+        .IfTitle {
+            margin-top: 10px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #162447;
+        }
+
+        /* Footer improvements */
+        footer {
+            background-color: #1a1a2e;
+            color: white;
+            text-align: center;
+            padding: 15px 0;
+            font-size: 14px;
+        }
+
+        footer a {
+            color: #fff;
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="/">MyShopp</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/product">Product</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/movies">Shows</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/signin">Login</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/register">Register</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+      <div id="carouselExampleFade" class="carousel slide carousel-fade" data-bs-ride="carousel" style="margin-top:40px">
+            <div class="carousel-inner">
+                <div class="carousel-item active">
+                    <img src="https://upload.wikimedia.org/wikipedia/en/1/1a/Panchayat_logo.jpg" style="height: 500px; width: 500px;" class="d-block w-100" alt="...">
+                </div>
+                <div class="carousel-item">
+                    <img src="https://edgroom-blogs.s3.ap-south-1.amazonaws.com/202310072205213762270_ms_dhoni_review_759__1_.jpg" class="d-block w-100" alt="..." style="height: 500px; width: 500px;">
+                </div>
+                <div class="carousel-item">
+                    <img src="https://i.ytimg.com/vi/LDirQBvwx7g/maxresdefault.jpg" class="d-block w-100" alt="Placeholder Image" style="height: 500px; width: 500px;">
+                </div>
+            </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleFade" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Previous</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleFade" data-bs-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Next</span>
+            </button>
+        </div>
+
+   
+    <!-- Banner -->
+    <div class="bannerT">
+        <span id="element"></span>
+    </div>
+  
+    <!-- Shows Section -->
+    <section class="shows">
+        <div class="container">
+            <div class="row">
+                <div class="col">
+                    <iframe src="https://www.youtube.com/embed/xhbPE5DZzq0" title="GAGANBAWADA | Cinematic Drone Film" allowfullscreen></iframe>
+                    <div class="IfTitle">GAGANBAWADA</div>
+                </div>
+                <div class="col">
+                    <iframe src="https://www.youtube.com/embed/mojZJ7oeD_g" title="Panchayat Official Trailer" allowfullscreen></iframe>
+                    <div class="IfTitle">Panchayat</div>
+                </div>
+                <div class="col">
+                    <iframe src="https://www.youtube.com/embed/cCFuZDJD5A8" title="The Kapil Sharma Show" allowfullscreen></iframe>
+                    <div class="IfTitle">Kapil Sharma</div>
+                </div>
+                <div class="col">
+                    <iframe src="https://www.youtube.com/embed/wWAgwr-P9qg" title="Bike Ride to Ladakh" allowfullscreen></iframe>
+                    <div class="IfTitle">Ladakh Ride</div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col">
+                    <iframe src="https://www.youtube.com/embed/b4ksnkuXTrg" 
+                    title="Mahendra Singh Dhoni full movie" 
+                    frameborder="0" 
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                     referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                    <div class="IfTitle">MS Dhoni the Untold Story</div>
+                </div>
+                <div class="col">
+                   <iframe  src="https://www.youtube.com/embed/MT0hGJL6m7k"
+                    title="URI: The Surgical Strike | Full Movie HD | Vicky Kaushal, Yami Gautam |Latest Bollywood Action Movie"
+                     frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                           referrerpolicy="strict-origin-when-cross-origin" 
+                         allowfullscreen>
+                         </iframe> 
+                        <div class="IfTitle">URI: The Surgical Strike</div>
+                </div>
+                <div class="col">
+                     <iframe src="https://www.youtube.com/embed/SodVhwB6Sz8" 
+                      title="Golmaal - Fun Unlimited (2006)(HD+Eng Subs) Ajay Devgan, Arshad Warsi, Rimi Sen - Best Comedy Movie"
+                      frameborder="0" 
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                       referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                      
+                    <div class="IfTitle">Golmaal - Fun Unlimited</div>
+                </div>
+                <div class="col">
+                    <iframe src="https://www.youtube.com/embed/wWAgwr-P9qg" title="Bike Ride to Ladakh" allowfullscreen></iframe>
+                    <div class="IfTitle">Ladakh Ride</div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col">
+                    <iframe src="https://www.youtube.com/embed/_kLXFAjL60s" title="TATA Safari" allowfullscreen></iframe>
+                    <div class="IfTitle">TATA Safari</div>
+                </div>
+                <div class="col">
+                    <iframe src="https://www.youtube.com/embed/rGpYoVsCTdg" title="Hezbollah Chief Nasrallah" allowfullscreen></iframe>
+                    <div class="IfTitle">Hezbollah</div>
+                </div>
+                <div class="col">
+                    <iframe src="https://www.youtube.com/embed/QdBZY2fkU-0" title="Grand Theft Auto VI" allowfullscreen></iframe>
+                    <div class="IfTitle">GTA VI</div>
+                </div>
+                <div class="col">
+                    <iframe src="https://www.youtube.com/embed/UrsmFxEIp5k" title="Python Tutorial" allowfullscreen></iframe>
+                    <div class="IfTitle">Python Tutorial</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2024 MyShopp.com | <a href="#">Privacy Policy</a> | <a href="#">Terms & Conditions</a></p>
+    </footer>
+
+    <!-- Typed.js initialization -->
+    <script>
+        var typed = new Typed('#element', {
+            strings: ['BEST SHOWS', 'WEB SERIES', 'DRAMA & TV SHOWS'],
+            typeSpeed: 50,
+            loop: true
+        });
+    </script>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
